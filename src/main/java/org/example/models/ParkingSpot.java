@@ -12,45 +12,21 @@ public abstract class ParkingSpot {
         this.isFree = true;
     }
 
-
-
-    public boolean assignVehicle(Vehicle vehicle){
-        if(!this.isFree) return false;
-        this.parkedVehicle=vehicle;
-        this.setFree(false);
-        System.out.println("Vehicle assigned");
+    public boolean assignVehicle(Vehicle vehicle) {
+        this.parkedVehicle = vehicle;
+        System.out.println("🚙 Vehicle " + vehicle.getLicenseNumber() + " assigned to Spot " + this.spotId);
         return true;
     }
 
-    public boolean removeVehicle(){
-        if(this.isFree()) return false;
-        this.parkedVehicle=null;
-        this.setFree(true);
-        System.out.println("Vehicle removed");
+    public boolean removeVehicle() {
+        this.parkedVehicle = null;
+        System.out.println("🌱 Spot " + this.spotId + " is now vacant.");
         return true;
     }
 
-    public String getSpotId() {
-        return spotId;
-    }
-
-    public void setSpotId(String spotId) {
-        this.spotId = spotId;
-    }
-
-    public VehicleType getSpotType() {
-        return spotType;
-    }
-
-    public void setSpotType(VehicleType spotType) {
-        this.spotType = spotType;
-    }
-
-    public boolean isFree() {
-        return isFree;
-    }
-
-    public void setFree(boolean free) {
-        isFree = free;
-    }
+    // Getters and Setters
+    public String getSpotId() { return spotId; }
+    public VehicleType getSpotType() { return spotType; }
+    public boolean isFree() { return isFree; }
+    public void setFree(boolean free) { isFree = free; }
 }
